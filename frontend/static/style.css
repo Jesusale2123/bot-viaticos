@@ -1,0 +1,351 @@
+:root {
+    --primary-blue: #2c4b7c;
+    --secondary-blue: #3a5e8c;
+    --accent-blue: #1e3a5f;
+    --light-blue: #e6eef7;
+    --gray: #545b67;
+    --light-gray: #e4e6e9;
+    --mid-gray: #a0a5ad;
+    --white: #ffffff;
+    --shadow: rgba(44, 75, 124, 0.15);
+    --error: #d64045;
+}
+
+body {
+    background-color: var(--light-gray);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: var(--gray);
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+.main-container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px var(--shadow);
+    padding: 40px 32px;
+}
+
+h1, h2, h3 {
+    color: var(--primary-blue);
+    margin-bottom: 16px;
+}
+
+.main-container h1 {
+    text-align: center;
+    margin-bottom: 24px;
+    font-size: 2em;
+}
+
+form {
+    margin-bottom: 24px;
+    padding: 0 32px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 8px 0 16px 0;
+    border: 2px solid var(--light-gray);
+    border-radius: 10px;
+    background: var(--light-blue);
+    font-size: 17px;
+    transition: border-color 0.3s;
+    box-sizing: border-box;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--primary-blue);
+    background: var(--white);
+    outline: none;
+}
+
+button {
+    background: var(--primary-blue);
+    color: var(--white);
+    border: none;
+    border-radius: 6px;
+    padding: 14px 28px;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    margin-right: 8px;
+}
+
+button:hover, button:focus {
+    background: var(--accent-blue);
+    transform: translateY(-2px);
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background: var(--light-blue);
+    margin-bottom: 12px;
+    padding: 16px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px var(--shadow);
+}
+
+li button {
+    margin: 6px 8px 0 0;
+    display: inline-block;
+}
+
+.botonera {
+    display: flex;
+    gap: 0.5rem; /* Espacio horizontal entre botones */
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+
+.botonera button {
+    padding: 0.5em 1.2em;
+    border-radius: 5px;
+    border: none;
+    background: #1976d2;
+    color: #fff;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.botonera button:hover {
+    background: #125ea2;
+}
+
+@media (max-width: 600px) {
+    .main-container {
+        max-width: 98vw;
+        padding: 16px 4vw;
+        margin: 10px 1vw;
+    }
+    form {
+        padding: 0 4vw;
+    }
+    button {
+        width: 100%;
+        margin-bottom: 8px;
+    }
+    li button {
+        width: 100%;
+        margin: 8px 0 0 0;
+        display: block;
+    }
+    .botonera {
+        flex-direction: column;
+        gap: 8px;
+    }
+    .botonera button {
+        width: 100%;
+    }
+}
+
+.bot-message {
+  white-space: pre-wrap; /* respeta saltos de línea */
+}
+
+.thought {
+  font-style: italic;
+  color: #555;
+  margin-bottom: 0.5em;
+}
+
+.final-answer {
+  font-weight: bold;
+  color: #222;
+}
+
+label {
+    font-weight: 500;
+    color: var(--gray);
+    margin-bottom: 4px;
+    display: block;
+}
+
+.error-message {
+    color: var(--error);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.cambiar-estado-block {
+    background: var(--light-blue);
+    border-radius: 8px;
+    padding: 18px 18px 12px 18px;
+    margin: 18px 0 18px 0;
+    box-shadow: 0 2px 8px var(--shadow);
+    max-width: 420px;
+}
+.cambiar-estado-block label {
+    margin-bottom: 4px;
+    display: block;
+}
+.cambiar-estado-block select {
+    font-size: 16px;
+    padding: 8px 12px;
+}
+.cambiar-estado-block button {
+    padding: 8px 18px;
+    font-size: 16px;
+}
+
+.kanban-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5em;
+    margin-bottom: 2em;
+}
+.kanban-column {
+    background: var(--light-blue);
+    border-radius: 10px;
+    padding: 0 10px 10px 10px;
+    min-width: 180px;
+    box-shadow: 0 2px 8px var(--shadow);
+    display: flex;
+    flex-direction: column;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+.kanban-column-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--primary-blue);
+    color: #fff;
+    border-radius: 10px 10px 0 0;
+    padding: 10px 10px 8px 10px;
+    margin: -10px -10px 10px -10px;
+}
+.kanban-column h3 {
+    margin: 0;
+    font-size: 1.1em;
+    color: #fff;
+}
+.kanban-count {
+    background: var(--white);
+    color: var(--primary-blue);
+    border-radius: 50%;
+    padding: 4px 10px;
+    font-weight: bold;
+    font-size: 1em;
+    min-width: 28px;
+    text-align: center;
+}
+.kanban-column ul {
+    padding: 0;
+    margin: 0;
+}
+.kanban-card {
+    margin-bottom: 10px;
+    background: var(--white);
+    border-radius: 6px;
+    box-shadow: 0 1px 4px var(--shadow);
+    padding: 10px;
+    font-size: 15px;
+    border-left: 5px solid var(--primary-blue);
+}
+.kanban-user {
+    color: var(--mid-gray);
+    font-size: 0.95em;
+}
+.kanban-column button {
+    margin-top: 8px;
+    width: 100%;
+}
+@media (max-width: 900px) {
+    .kanban-board {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 600px) {
+    .kanban-board {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* === Tabla de presupuestos admin === */
+.tabla-presupuestos-admin {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 6px;
+  margin-bottom: 1em;
+  font-size: 16px;
+  background: var(--white);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+.tabla-presupuestos-admin thead tr {
+  background: var(--light-blue);
+}
+.tabla-presupuestos-admin th,
+.tabla-presupuestos-admin td {
+  padding: 12px 8px;
+  text-align: left;
+  border-bottom: 2px solid #b3c6e0;
+}
+.tabla-presupuestos-admin th {
+  font-weight: 600;
+  color: var(--primary-blue);
+  background: var(--light-blue);
+}
+.tabla-presupuestos-admin-row {
+  background: var(--light-blue);
+  border-radius: 8px;
+}
+.tabla-presupuestos-admin-categoria {
+  vertical-align: top;
+  border-radius: 8px 0 0 8px;
+}
+.tabla-presupuestos-admin-monto {
+  text-align: right;
+  vertical-align: top;
+}
+.tabla-presupuestos-admin-gastos {
+  vertical-align: top;
+  border-radius: 0 8px 8px 0;
+}
+.gasto-total-admin {
+  text-align: right;
+  vertical-align: top;
+  color: var(--error);
+  font-weight: 500;
+}
+.gasto-disponible-admin {
+  text-align: right;
+  vertical-align: top;
+  color: #388e3c;
+  font-weight: 500;
+}
+
+/* === Lista de gastos admin === */
+.gastos-list-admin {
+  margin: 0;
+  padding-left: 18px;
+  list-style: square inside;
+}
+.gasto-desc-admin {
+  color: var(--primary-blue);
+  font-weight: 500;
+}
+.gasto-monto-admin {
+  color: #1976d2;
+}
+.gastos-vacio-admin {
+  color: #888;
+  font-style: italic;
+}
+
+#content-section {
+    max-width: 1200px;
+    margin: 40px auto 0 auto;
+    padding: 0 12px;
+}

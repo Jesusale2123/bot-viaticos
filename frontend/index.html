@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mi App FastAPI</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="main-container">
+    <h1>Bienvenido a Mi App</h1>
+
+    <div id="auth-section">
+      <h2>Iniciar Sesión</h2>
+      <form onsubmit="event.preventDefault(); login();">
+        <input type="text" id="username" placeholder="Correo" autocomplete="username">
+        <input type="password" id="password" placeholder="Contraseña" autocomplete="current-password">
+        <button type="submit">Iniciar Sesión</button>
+      </form>
+      <p>¿No tienes cuenta? <a href="javascript:void(0)" onclick="showRegister()">Regístrate</a></p>
+    </div>
+
+    <div id="register-section" style="display: none;">
+      <h2>Registro</h2>
+      <form onsubmit="event.preventDefault(); register();">
+        <input type="text" id="new-username" placeholder="Usuario" autocomplete="username">
+        <input type="text" id="new-email" placeholder="Correo" autocomplete="email">
+        <input type="text" id="new-fullname" placeholder="Nombre completo" autocomplete="name">
+        <input type="password" id="new-password" placeholder="Contraseña" autocomplete="new-password">
+        <input type="text" id="new-admin-key" placeholder="Clave de administrador (opcional)">
+        <button type="submit">Registrarse</button>
+      </form>
+      <p><a href="#" onclick="showLogin()">Volver</a></p>
+    </div>
+
+    <div id="profile-section" style="display: none;">
+      <h2>Hola, <span id="user-name"></span></h2>
+      <button onclick="logout()">Cerrar sesión</button>
+      <hr>
+      <h3>Opciones:</h3>
+      <ul>
+        <li><button onclick="showSolicitudes()">Solicitudes</button></li>
+        <li><button onclick="showChat()">Chat con el bot</button></li>
+      </ul>
+    </div>
+  </div>
+  <div id="content-section"></div>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
